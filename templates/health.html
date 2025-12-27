@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Health</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .container {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 800px;
+            width: 100%;
+            padding: 40px;
+        }
+        h1 {
+            color: #333;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        .health-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        .health-card {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+            text-align: center;
+        }
+        .health-card h3 {
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 14px;
+            text-transform: uppercase;
+        }
+        .health-card .value {
+            font-size: 28px;
+            font-weight: bold;
+            color: #333;
+        }
+        .status {
+            text-align: center;
+            padding: 20px;
+            background: #d4edda;
+            border-radius: 8px;
+            color: #155724;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>API Health Status</h1>
+        <div class="health-grid">
+            <div class="health-card">
+                <h3>Uptime</h3>
+                <div class="value">{{ uptime }}</div>
+            </div>
+            <div class="health-card">
+                <h3>Requests</h3>
+                <div class="value">{{ requests }}</div>
+            </div>
+            <div class="health-card">
+                <h3>Errors</h3>
+                <div class="value">{{ errors }}</div>
+            </div>
+            <div class="health-card">
+                <h3>Average Response Time</h3>
+                <div class="value">{{ avg_response_time }} ms</div>
+            </div>
+        </div>
+        <div class="status">
+            ✓ All systems operational. Everything looks good!
+        </div>
+</body>
+</html>

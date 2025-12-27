@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Initialize Codebase Explorer</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            margin-bottom: 30px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #555;
+        }
+        input[type="text"],
+        input[type="file"],
+        select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+            box-sizing: border-box;
+        }
+        input[type="text"]:focus,
+        input[type="file"]:focus,
+        select:focus {
+            outline: none;
+            border-color: #0366d6;
+            box-shadow: 0 0 0 3px rgba(3,102,214,0.1);
+        }
+        .button-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 30px;
+        }
+        button {
+            flex: 1;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .btn-primary {
+            background: #0366d6;
+            color: white;
+        }
+        .btn-primary:hover {
+            background: #0256c7;
+        }
+        .btn-secondary {
+            background: #e1e4e8;
+            color: #333;
+        }
+        .btn-secondary:hover {
+            background: #d1d5da;
+        }
+        .info-text {
+            color: #666;
+            font-size: 13px;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔍 Codebase Explorer</h1>
+        <form id="initForm" action="/initialize" method="post" enctype="multipart/form-data">
+            <div class="form-group">
+                <label for="searchText">Text to Scan For</label>
+                <input type="text" id="searchText" name="searchText" placeholder="e.g., function name, variable, import">
+                <p class="info-text">Enter the text pattern you want to search for in your codebase</p>
+            </div>
+
+            <div class="form-group">
+                <label for="action">Action to Perform</label>
+                <select id="action" name="action">
+                    <option value="search">Search Files</option>
+                    <option value="analyze">Analyze Code</option>
+                    <option value="refactor">Find Refactoring Opportunities</option>
+                    <option value="dependencies">Map Dependencies</option>
+                </select>
+                <p class="info-text">Select what you want to do with the scanned text</p>
+            </div>
+
+            <div class="form-group">
+                <label for="folderPath">Project Folder</label>
+                <input type="file" id="folderPath" name="folderPath" webkitdirectory directory>
+                <p class="info-text">Select a folder or leave empty to use current directory</p>
+            </div>
+
+            <div class="button-group">
+                <button type="reset" class="btn-secondary">Clear</button>
+                <button type="submit" class="btn-primary">Start Exploration</button>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        document.getElementById('initForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const searchText = document.getElementById('searchText').value;
+            const action = document.getElementById('action').value;
+            const folderPath = document.getElementById('folderPath').files;
+
+            console.log({
+                searchText,
+                action,
+                folderPath: folderPath.length > 0 ? folderPath : 'current directory'
+            });
+            
+            // TODO: Send to backend
+        });
+    </script>
+</body>
+</html>

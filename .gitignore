@@ -1,0 +1,15 @@
+.env
+__pycache__/
+*.pyc
+venv/
+.env.*
+.db
+.mypy_cache/
+.pytest_cache/
+.DS_Store
+node_modules/
+dist/
+build/
+target/
+
+__pycache__/main.cpython-311.pyc
